@@ -8,6 +8,7 @@ final, this arm's anchor. Beside each: the share of rows whose top act differs f
 
     VIRTUAL_ENV=$A/.venv $A/.venv/bin/python3 -B read_rc.py --out reads/rc.json [--md]     (about 3 minutes)
     … read_rc.py --seed 2 --out reads/rc-s2.json --md   (entry 41: the same read on trunk seed 2's four policies; 4 likewise)
+    … read_rc.py --seed 4 --ext --out reads/rc-ext.json --md   (entry 43: seed 4 with the extension's 10M, 11M and 12M checkpoints)
 """
 import argparse
 import json
@@ -24,10 +25,13 @@ import read_r1_cont as R1C  # noqa: E402  (puts Phase 2's arc, the trainer and t
 import cert_harness_fog as H  # noqa: E402
 C, RP = R1C.C, R1C.RP
 
-def policies(k=1):
-    """The four policies of trunk seed k (deviations entry 41 for k = 2, 4; the no-head seed 1 seat is its replacement run)."""
+def policies(k=1, ext=False):
+    """The four policies of trunk seed k (deviations entry 41 for k = 2, 4; the no-head seed 1 seat is its replacement run).
+    `ext` (entry 43, seed 4 alone): three more rows, the extension `reanchor-s4x` at its 10M, 11M and 12M bin checkpoints."""
+    assert not ext or k == 4, "the extension is seed 4's"
     return {f"trunk s{k} final": f"g2:trunk-s{k}", "no-head final": f"p2:p2-nohead-s{k}" + ("r" if k == 1 else ""),
-            "continued final": f"g2:cont-s{k}", "re-anchored final": f"g2:reanchor-s{k}"}
+            "continued final": f"g2:cont-s{k}", "re-anchored final": f"g2:reanchor-s{k}",
+            **({f"extension u{u}": f"g2:reanchor-s4x@u{u}" for u in (3255, 3580, 3906)} if ext else {})}
 
 
 POLICIES = policies(1)
@@ -35,8 +39,8 @@ SIZE, EVERY, SEEDS = 20, 20, tuple(range(905_001, 905_031))
 
 
 def world(job):
-    k, seed = job
-    POLICIES = policies(k)
+    k, seed, ext = job
+    POLICIES = policies(k, ext)
     import torch
     import train_ppo_g2 as T
     torch.set_num_threads(1)
@@ -62,12 +66,12 @@ def world(job):
     return n, acc
 
 
-def read(workers=6, seed=1):
+def read(workers=6, seed=1, ext=False):
     with ProcessPoolExecutor(workers) as ex:
-        res = list(ex.map(world, [(seed, s) for s in SEEDS]))
+        res = list(ex.map(world, [(seed, s, ext) for s in SEEDS]))
     n = sum(r[0] for r in res)
     out = {"rows": n, "worlds": len(res), "every": EVERY,
-           "policies": {name: {k: sum(r[1][name][k] for r in res) / n for k in ("kl_clone", "kl_trunk", "differ")} for name in policies(seed)}}
+           "policies": {name: {k: sum(r[1][name][k] for r in res) / n for k in ("kl_clone", "kl_trunk", "differ")} for name in policies(seed, ext)}}
     return out if seed == 1 else {"seed": seed, **out}
 
 
@@ -85,8 +89,9 @@ if __name__ == "__main__":
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--md", action="store_true")
     ap.add_argument("--seed", type=int, default=1, choices=(1, 2, 4))
+    ap.add_argument("--ext", action="store_true", help="entry 43: seed 4 with the extension's three checkpoints")
     a = ap.parse_args()
-    out = read(seed=a.seed)
+    out = read(seed=a.seed, ext=a.ext)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(out, indent=1) + "\n")
     if a.md:
