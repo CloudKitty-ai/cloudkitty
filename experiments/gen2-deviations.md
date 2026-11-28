@@ -4450,4 +4450,45 @@ reads (22, 2, 410.0, 'PERSISTS')`; y3 `a run that did not reach the
 declared end reads as ended` (run after training ended: its green
 case is the extension's own final).
 
-Status: DECLARED 2026-11-28 on her word; trained clean; legs next — OPEN.
+LEGS RUN 2026-11-28T01:53–01:55Z at HEAD 5ca86f3f, raws under
+`results-raw-ext/`:
+
+| leg at 40×40 | scout (3 worlds) | leg (30 worlds) |
+|---|---|---|
+| `reanchor-s4x-u3580` (11M) | clean, worst 513 | clean, worst 691, no abort |
+| `reanchor-s4x-u3906` (12M) | clean, worst 116 | clean, worst 475, no abort |
+
+The 11M stop (more than two aborted worlds) did not fire.
+
+FIRST READ 2026-11-28 (`gen2-reanchor-scout-2026-11-14/reads/ext.json`,
+`ext.md`; not yet gated).
+
+- **R-T: FADED.** At 12M one world holds a 300+ streak (worst 475, the
+  next world 299) and none aborted: at or under trunk seed 4's 3. At
+  11M eight worlds, worst 691, none aborted. The recorded 10M leg:
+  24, two aborts. The median world's worst streak runs 410, 190.5, 41.
+  Against the 10M leg, world by world, the worst streak fell in 24 of
+  30 worlds at 11M and in 30 of 30 at 12M.
+- **K1: GAIN KEPT.** +2.203 over trunk seed 4 at 12M, 30 of 30 worlds
+  (+2.503 at 11M, 30 of 30; +2.093 on 28 whole worlds at 10M).
+- Bins 11 and 12: return 0.9026 and 0.9012, KL to the anchor 0.3383
+  and 0.3240 (the recorded bin 10: 0.9013, 0.3135; the extension's
+  own bin 10: 0.9012, 0.3135).
+- R-C (`reads/rc-ext.md`, zero covered cost): the extension's own 10M
+  state reads KL to the clone 1.0833 against the recorded final's
+  1.0791, top act differing from the clone's on 0.233 against 0.237:
+  the sibling sits beside the recorded final. At 11M 1.1086; at 12M
+  0.9958, with KL to trunk seed 4's final back to 0.2977 from 0.3623.
+  The four recorded rows reproduce `reads/rc-s4.json` value for value.
+- Predictions: **T1 (FADING) NOT MET**, the tail fell further than
+  predicted (1 world against about 9); T2 MET (8 under 24); T3 MET;
+  T4 MET.
+- Covered: about 17.1M, as declared (no world aborted, so no tick went
+  unrun).
+
+Put to her on this cell, as declared: re-anchoring as a recipe
+candidate with a settle condition, and the second-restart declaration
+drafted with a tail gate. No recipe text changes without her word.
+
+Status: DECLARED 2026-11-28 on her word; FADED, GAIN KEPT; RESULTS at
+its gate — OPEN.
