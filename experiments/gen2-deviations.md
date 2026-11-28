@@ -4435,4 +4435,19 @@ LAUNCHED 2026-11-28T01:17Z at the commit that records this line:
 `train_ppo_reanchor.py --seed 4 --extend`, log
 `artifacts/reanchor-s4x.log`.
 
-Status: DECLARED 2026-11-28 on her word; training launched — OPEN.
+TRAINING ENDED CLEAN 2026-11-28T01:53Z (launched 01:17Z at d98b5c65):
+update 3,906 inclusive, 12,002,304 lineage ticks, no harm stop.
+Thirteen probes: eleven with a distress streak of 0, then 13 (update
+3,849) and 6 (update 3,899). sha256 begin: `ckpt-u3580.pt`
+4425522b84267969, `ckpt-u3906.pt` ddd858ca1c9d3778, `policy-final.pt`
+7d81f13bc3ccc1f2. `reanchor-s4`'s final and checkpoint read their
+recorded sha256 after the run (1f7c739f…, 111b71c2…).
+
+THE READER'S REDS ON RECORD 2026-11-28 (at 818f5027, each `RED
+CONFIRMED`), all three as predicted, before any leg ran: y1 `the tail
+word reads ['FADED', 'FADED', 'FADING', …]`; y2 `the recorded 10M leg
+reads (22, 2, 410.0, 'PERSISTS')`; y3 `a run that did not reach the
+declared end reads as ended` (run after training ended: its green
+case is the extension's own final).
+
+Status: DECLARED 2026-11-28 on her word; trained clean; legs next — OPEN.
