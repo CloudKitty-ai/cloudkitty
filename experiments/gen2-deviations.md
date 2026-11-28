@@ -4182,7 +4182,8 @@ The second-restart declaration (ruling 4) is drafted after her pick.
 
 Status: DECLARED 2026-11-16 on her word; both REPLICATE by the
 letter; seed 4's 40×40 leg stopped on two aborts; RESULTS gated;
-the tail's consequence is with her — OPEN.
+the tail's consequence RULED 2026-11-28: option 1, the extension (entry 43). The
+second-restart declaration waits on entry 43's read — OPEN.
 
 ## 42. The want-mask screen: declared (2026-11-16)
 
@@ -4265,3 +4266,154 @@ named in the stamp; raw-dir hash v1:07b15bb45990372c).
 
 Status: DECLARED 2026-11-16; legs run; §8 NOT LOAD-BEARING; RESULTS
 gated; the consequence is hers — OPEN.
+
+## 43. Seed 4's tail: the re-anchor arm on seed 4 extended two bins (2026-11-28)
+
+Her word, 2026-11-28 UTC: "Run option 1 as recommended", on the
+walk-through of entry 41's three options. Option 1 as put to her:
+"extend seed 4 two more bins", about 10M covered cat-ticks of training
+plus 3 to 7M of legs, with two additions to its declaration: "Fix
+'faded' in advance. I'd propose 'at or below trunk seed 4's 3 worlds'"
+and "Read the tail at each bin, not only the end". The session's
+reading: this is the pick and the launch word for the run as costed
+there. Anything past that cost, and every consequence, is hers. This
+entry extends `gen2-reanchor-scout-2026-11-14/DECLARATION.md` (§3–§9
+frozen at f652ec8d) and entry 41; what is new is written here, before
+any number.
+
+**The question.** Entry 41 left one thing not shown: whether seed 4's
+tail (24 of 30 worlds with a 300+ streak at 40×40, two at the
+1,000-tick line, two million ticks after the anchor moved) fades with
+more training under the same anchor.
+
+**The arm.** `reanchor-s4x`: `reanchor-s4`'s own run continued by the
+trainer's resume rule, two more bins, to update 3,906 inclusive
+(12,002,304 lineage ticks). The anchor does not move: it stays trunk
+seed 4's final (sha256 69d7248c…). This is not a second re-anchor.
+The schedules continue (`--total-ticks` stays 20,000,000); the harm
+stops are the trainer's own, armed as written; the plateau stop stays
+off. Run index 127, segment 2 of its claimed stripe. Bin checkpoints
+at updates 3,580 (11,000,832 ticks) and 3,906. It writes
+`artifacts/reanchor-s4x/` and nothing under `artifacts/reanchor-s4/`:
+the recorded 10M final (sha256 1f7c739f…) and its seating are
+untouched.
+
+**Disclosed before launch: the resume point is update 3,250.** The
+trainer writes its full state (critic, optimisers, RNG) every 50
+updates, and the driver's end at 3,255 wrote the policy alone. So the
+extension resumes from `reanchor-s4`'s last full checkpoint (sha256
+111b71c2…, copied byte for byte) and trains updates 3,250–3,255 again
+on segment 2's seeds: its own 10M state is a sibling of the recorded
+final, six updates (18,432 ticks) apart, and is not legged. R-C below
+shows the sibling's distance.
+
+**Welfare-cost line.**
+
+| | covered cat-ticks (five seats) |
+|---|---|
+| training, updates 3,250–3,906 (657 updates, 2,018,304 ticks) | 10.1M |
+| probes, thirteen (standing row) | about 0.4M |
+| 40×40 legs on the 11M and 12M checkpoints (3.0M each) | 6.0M |
+| their 3-world scouts (standing row) | 0.6M |
+| **total** | **about 17.1M** |
+
+Told to her as "about 10M … plus 3 to 7M of legs"; the probes' 0.4M
+were not in that sentence. Not run: 20×20 legs (the tail is the 40×40
+leg's; 3.0M each), the extension's own 10M state, any new comparator.
+The guards' one-update runs (3,072 ticks a run) are outside the line.
+Expected distress exposure: the recorded 10M leg held 24 worlds with a
+300+ streak and two aborts, and these legs are expected to hold long
+streaks again. The 1,000-tick abort is armed on every world and each
+leg has its scout first; last time the scout was clean (worst 728) and
+the leg still aborted, so the abort line is the backstop, not the
+scout. The decision bought: whether re-anchoring stays a recipe
+candidate, and what tail gate a second restart needs.
+
+**Stops (asymmetric, harm only).** A trainer harm stop before update
+3,906: **STOPPED**, hers. A scout abort stops its leg, hers (standing
+rule). If the 11M leg holds more than two aborted worlds (worse than
+the recorded 10M leg), the 12M leg does not run without her word and
+the entry reads **WORSE AT 11M**.
+
+**The scored read (R-T), on the 12M checkpoint's 40×40 leg**, 30
+worlds × 20,000 ticks, g2cmp 905001–905030, the seating
+`reanchor-s4x-u3906`. n = worlds whose worst distress streak is 300 or
+more; an aborted world counts in n.
+
+- **FADED**: n ≤ 3 (trunk seed 4's own count) and no aborted world.
+- **FADING**: 4 ≤ n ≤ 12 (at most half of the 24) and no aborted
+  world.
+- **PERSISTS**: n ≥ 13, or any aborted world. A fall that stays
+  inside 13–23 is reported with its paired read and is still this
+  cell.
+- **UNSCORED**: the 12M leg did not run.
+
+**The gain, scored beside it (K1).** At 12M the arm is above trunk
+seed 4 in at least 25 worlds with the mean beyond the 0.325 edge
+(entry 41's A2, aborted worlds as there): **GAIN KEPT** or **GAIN NOT
+KEPT**.
+
+**Beside the reads, unscored.** The 11M leg (`reanchor-s4x-u3580`):
+the same count, worst streak and aborts (the trend). Per leg: the
+median world's worst streak (410 at 10M); paired by world against the
+recorded 10M leg, the worlds whose worst streak fell and rose; each
+aborted world's seat and need. Bins 11 and 12: return and KL to the
+anchor. R-C on seed 4 with three more rows (the extension at updates
+3,255, 3,580 and 3,906). Recorded comparators at 40×40, no new burn:
+trunk seed 4 (3 worlds, worst 687), the no-head arm's 2M checkpoint
+(9, 719) and final (0, 158), `reanchor-s4` at 10M (24, two aborts).
+
+**Consequences, all hers.** FADED: put to her, re-anchoring as a
+recipe candidate with a settle condition (no seating and no further
+anchor move inside the ticks this read names), and the second-restart
+declaration drafted with a tail gate. FADING: put to her, two more
+bins on this arm or the second restart with a gate at a known
+timescale. PERSISTS: put to her, the entropy restart and the optimiser
+reset as the suspects (the no-head restart reset both and cleared its
+tail), the no-head restart as the standing candidate; the
+second-restart declaration is not drafted until she rules. WORSE AT
+11M or STOPPED: harm on the recipe's side, reported as that. GAIN NOT
+KEPT is put to her beside whichever tail word reads. No recipe text
+changes and no reading is upgraded without her word.
+
+**Predictions** (the session's, registered before any number).
+
+- T1: the 12M leg reads **FADING**. Grounds: the no-head arm's seed 1
+  ladder at 40×40 holds 8, 3, 0 and 0 such worlds at 2M, 4M, 8M and
+  12M (worst 897, 374, 147, 187); the same ratio from 24 gives about
+  9. Low to moderate confidence. The likeliest miss is PERSISTS by an
+  aborted world: two worlds sat at the line at 10M, and this arm keeps
+  the trunk's entropy schedule and optimiser, which the no-head arm
+  reset.
+- T2: the 11M leg holds fewer than 24 such worlds.
+- T3: GAIN KEPT.
+- T4: no trainer harm stop; all thirteen probes under 300.
+
+**Limitations, known now.** One seed. Uniform five-copy seatings are
+stress reads and overstate the catastrophe tail (F-044); the tail is a
+roster property (F-043). A sibling lineage from update 3,250. Two
+bins: PERSISTS at 4M after the move says "not by 4M". No equal-tick
+no-head comparator on seed 4 (its 4M rung was not run and is not asked
+for here).
+
+**Guards** (each red through `scripts/mutate.sh --expect`, the
+predictions written here first). The driver's, `test_reanchor_ext.py`:
+
+| guard | asserts | mutant | predicted red |
+|---|---|---|---|
+| x1 | the resume record is `reanchor-s4`'s last full checkpoint (the copy's sha256 111b71c2…, update 3,250), and the policy and both optimisers the trainer built carry it | the copy taken from `reanchor-s2`'s checkpoint | `the resume record is not reanchor-s4's last checkpoint` |
+| x2 | the anchor is still trunk seed 4's final, and the first update's KL to it is between 0.2 and 0.6 (the arm read 0.374 at update 3,250) | the anchor pinned to `reanchor-s4`'s final, a second re-anchor | `the anchor is not trunk seed 4's final` |
+| x3 | no schedule restart: the first update's index, entropy coefficient, learning rate and beta equal `cont-s4`'s recorded row at update 3,250, on segment 2 | the run's total ticks set to the extension's end | `the first update's schedule differs from cont-s4's` |
+| x4 | a run told to stop at 3,251 trains update 3,250 alone and its final says so; the declared end is update 3,906, 12,002,304 ticks, the close of the twelfth bin, with a bin checkpoint at 3,580; a short run is refused under `artifacts/`, and so is an extension of any seed but 4 | the stop taken one update late | `the run ends at update 3251 after 2 updates` |
+| x5 | the run draws run index 127 on segment 2 (seed base 2,640,002,000), inside the stripe's own SEED-BANDS row, which names the extension | the run given run index 126 | `the extension draws run index 126` |
+| x6 | `reanchor-s4x-u3580` and `reanchor-s4x-u3906` seat that bin checkpoint of the extension in all five seats; `reanchor-s4` still seats the recorded final (sha256 1f7c739f…) | the 12M seating seats the recorded 10M final | `reanchor-s4x-u3906 seats` |
+
+The reader's, `test_read_ext.py`:
+
+| guard | asserts | mutant | predicted red |
+|---|---|---|---|
+| y1 | the tail word from (n, aborted worlds, leg run, run ended): FADED at 3, FADING at 4 and at 12, PERSISTS at 13 and at 2 with an abort, UNSCORED, STOPPED | the FADED line read at 4 | `the tail word reads` |
+| y2 | on recorded rows: the recorded 10M leg reads 24 worlds, two aborts, median 410, PERSISTS; trunk seed 4's 40×40 leg reads 3 and none, FADED; paired against trunk seed 4 the 10M leg's worst streak rose in more worlds than it fell | an aborted world left out of n | `the recorded 10M leg reads` |
+| y3 | a run reads as ended only if its final records this entry's end (`reanchor-ext-end`, update 3,906): the recorded `reanchor-s4` final does not | every re-anchor final read as ended | `a run that did not reach the declared end reads as ended` |
+
+Status: DECLARED 2026-11-28 on her word; nothing run yet — OPEN.

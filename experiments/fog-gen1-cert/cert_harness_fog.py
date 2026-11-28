@@ -199,6 +199,8 @@ SEATINGS = {
     WANT_MASK + "truth-s1": ["p2:p2-truth-s1"] * 5,
     # The re-anchor arm (entry 38: the scout, seed 1; entry 41: seeds 2 and 4): each seed's final in all five seats.
     **{f"reanchor-s{k}": [f"g2:reanchor-s{k}"] * 5 for k in (1, 2, 4)},
+    # Seed 4's tail (entry 43): `reanchor-s4` continued two more bins as `reanchor-s4x`; its 11M and 12M bin checkpoints.
+    **{f"reanchor-s4x-u{u}": [f"g2:reanchor-s4x@u{u}"] * 5 for u in (3580, 3906)},
     **{f"r6-cont-s1-u{u}": [f"g2:cont-s1@u{u}"] * 5 for u in (3255, 3906, 4557, 5208, 5859)},
 }
 # rep1/rep2: the owner's tail replication of the seated roster (2026-09-15), two more

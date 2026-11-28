@@ -36,9 +36,10 @@ TRUNK_DIR = D.TRUNK_ARC / "artifacts" / f"ppo-g2-trunk-s{SEED}"
 CONT = D.HERE / "artifacts" / f"cont-s{SEED}"
 
 
-def _run(stop):
+def _run(stop, seed=SEED, ext=False):
     """One driver run to `stop` in a scratch directory: the policies and optimisers the trainer's main() built, as it
-    left them, and the files it wrote. The driver undoes its own module patches; the spies here are undone too."""
+    left them, and the files it wrote. The driver undoes its own module patches; the spies here are undone too.
+    `ext`: the extension of deviations entry 43 (test_reanchor_ext.py)."""
     made = {"policy": [], "adam": []}
     keep = (T.EntityPolicyV6, torch.optim.Adam)
 
@@ -54,7 +55,7 @@ def _run(stop):
     out = Path(tempfile.mkdtemp(prefix="reanchor-"))
     try:
         T.EntityPolicyV6, torch.optim.Adam = policy, Adam
-        R.run(out, stop, SEED)
+        R.run(out, stop, seed, ext)
     finally:
         T.EntityPolicyV6, torch.optim.Adam = keep
     made["out"] = out
