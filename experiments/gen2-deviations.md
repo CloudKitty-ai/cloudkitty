@@ -4490,5 +4490,11 @@ Put to her on this cell, as declared: re-anchoring as a recipe
 candidate with a settle condition, and the second-restart declaration
 drafted with a tail gate. No recipe text changes without her word.
 
-Status: DECLARED 2026-11-28 on her word; FADED, GAIN KEPT; RESULTS at
-its gate — OPEN.
+RESULTS GATED 2026-11-28: `RESULTS-ext.md`, PASS in one round (one
+WEAK sentence named in the stamp and left as gated: "by more than two
+points" is true of the means and not of every world at 12M, least
++1.826; raw-dir hash v1:105ae4c4e285c771 over `results-raw-ext`).
+
+Status: DECLARED 2026-11-28 on her word; FADED, GAIN KEPT; RESULTS
+gated; the consequence (the recipe candidate's settle condition, the
+second-restart declaration with its tail gate) is hers — OPEN.

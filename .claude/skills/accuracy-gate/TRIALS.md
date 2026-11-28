@@ -2259,3 +2259,33 @@ Lessons:
     the tail disagreed. The write-up reports both and folds neither;
     the next declaration of this shape gives the tail its own word.
 
+
+## 2026-11-28 — re-anchor arm, seed 4 extended two bins RESULTS (Experiments; the whole document, one section)
+
+`experiments/gen2-reanchor-scout-2026-11-14/RESULTS-ext.md`,
+deviations entry 43: a third file beside the gated `RESULTS.md` and
+`RESULTS-seeds.md`, neither edited, with its own raw directory
+(`results-raw-ext`). One round, a fresh subagent, the Read fence only
+(the extension's read, R-C with three more rows, greps of the training
+and leg logs; under a minute). Fresh outputs byte-identical to the
+recorded reads.
+
+- Round 1: **PASS**. About 80 arithmetic, 8 threshold, 9
+  characterisation (1 WEAK, outside Decision rules: "by more than two
+  points" is true of both means and of every world at 11M, and one
+  world at 12M reads +1.826), 0 undecidable, about 35 provenance. The
+  WEAK sentence was left as gated and named in the stamp (lesson 122);
+  the session checked it on the raw rows before stamping. Raw-dir hash
+  v1:105ae4c4e285c771.
+
+Lessons:
+
+131. **A sentence that joins "every world" to a size claims the size
+    of every world.** The count (30 of 30) and the mean (+2.203) were
+    both right; the sentence welded them. State the per-world count
+    and the mean as two clauses.
+132. **A full-state checkpoint cadence decides where a run can be
+    extended.** The arm's end wrote the policy alone, five updates
+    past the trainer's last full state, so the extension is a sibling
+    from update 3,250. A driver that may be extended writes the full
+    state at its declared end.
