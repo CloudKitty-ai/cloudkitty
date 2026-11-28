@@ -4416,4 +4416,23 @@ The reader's, `test_read_ext.py`:
 | y2 | on recorded rows: the recorded 10M leg reads 24 worlds, two aborts, median 410, PERSISTS; trunk seed 4's 40×40 leg reads 3 and none, FADED; paired against trunk seed 4 the 10M leg's worst streak rose in more worlds than it fell | an aborted world left out of n | `the recorded 10M leg reads` |
 | y3 | a run reads as ended only if its final records this entry's end (`reanchor-ext-end`, update 3,906): the recorded `reanchor-s4` final does not | every re-anchor final read as ended | `a run that did not reach the declared end reads as ended` |
 
-Status: DECLARED 2026-11-28 on her word; nothing run yet — OPEN.
+THE DRIVER'S REDS ON RECORD 2026-11-28 (at 0d1e4de0, each `RED
+CONFIRMED`, baseline equal to restored), all six as predicted: x1 `the
+resume record is not reanchor-s4's last checkpoint (copy sha
+8f0648529…)`; x2 `the anchor is not trunk seed 4's final (manifest
+init 1f7c739f…, anchor equals the re-anchored final: True)`; x3 `the
+first update's schedule differs from cont-s4's` (entropy coefficient
+0.0025 against 0.0055); x4 `the run ends at update 3251 after 2
+updates`; x5 `the extension draws run index 126, segment 2`; x6
+`reanchor-s4x-u3906 seats g2:reanchor-s4`. Kept behaviour, green after
+the driver's change: a1–a6 on seeds 1, 2 and 4, the reader's u1–u7,
+the want-mask harness guards m1–m3. The green one-update run read a KL
+to the anchor of 0.3743 at update 3,250, the recorded arm's own
+figure. The guards' runs drew segment 2's first seeds (3,072 ticks a
+run).
+
+LAUNCHED 2026-11-28T01:17Z at the commit that records this line:
+`train_ppo_reanchor.py --seed 4 --extend`, log
+`artifacts/reanchor-s4x.log`.
+
+Status: DECLARED 2026-11-28 on her word; training launched — OPEN.
