@@ -6,8 +6,9 @@ rewrite. The engine gets a small set of surgical refactors under replay
 parity (Product's lane); the experiments stack gets a shared library
 layer extracted in place (Experiments' lane, with Product as the engine
 counterpart); the architectural seams a reimplementation would have
-bought are deferred to the Gen 3 wall, where the roadmap already prices
-a schema move. This file records the findings and the ruling so the
+bought are deferred to the Gen 3 wall, which the planning record
+already prices (`experiments/gen2-prereg-2026-10-17.md`: "Gen 3 pays
+its own wall regardless"). This file records the findings and the ruling so the
 question is not re-litigated.
 
 The review answered a Professor-thread brief (reimplementation review
@@ -23,7 +24,7 @@ brief's complexity candidates describe work that already landed:
 
 - Config hygiene shipped in spec 049. The retired 2.x keys, the
   `kitty.rs` snapshot-restore shims, and the section-absence defaults
-  are gone (CHANGELOG, 3.0.0 entry). What remains is one deliberately
+  are gone (CHANGELOG, 0.3.0 release, spec 049 item). What remains is one deliberately
   inert key, `groom_cuddle_relief` (spec 054), kept so the frozen
   `evals/v2` and `evals/v3` configs still parse, plus the foreign-table
   loads (`[rl]`, `[plugins]`, `[watchdog]`, `[stuck_detector]`) that
@@ -32,8 +33,11 @@ brief's complexity candidates describe work that already landed:
   dirty.
 - The two scripted behaviours no longer overlap. Spec 059 merged them
   into one parameterized teacher with presets; `NeedsDriven` and
-  `Playful` survive as thin delegators pinned byte-equal to the old
-  brains by `tests/goldens/preset-traces.json`.
+  `Playful` survive as thin delegators used only by in-file tests. The
+  three teacher presets are pinned byte-stable by
+  `crates/cloudkitty-core/tests/goldens/preset-traces.json` (a spec 067
+  golden); spec 059's own preset-equivalence standard excepted consent
+  sites, declared.
 - Observation schemas 4, 5 and 6 do not coexist in code. There is one
   v6 encoder (`observe.rs`), a read-only v5 column table for recorded
   data, and schema 4 only in comments; old artifacts are refused at
@@ -45,11 +49,15 @@ brief's complexity candidates describe work that already landed:
 **The accidental complexity that is real, in `crates/`:**
 
 - The apply-slot verdict pipeline (prune, validate, consent, needy,
-  durations) is written three times: `world.rs` (the served path),
-  `apply_slot_verdict` in `world.rs` (a test probe), and
-  `cloudkitty-rl/src/mask.rs`. The mask copy omits consent and needy on
-  purpose; that divergence is declared (ruling eb9e860b) and is the
-  mask blindness recorded in `BACKLOG.md` P1.
+  durations) has its step order written three times: `world.rs` (the
+  served path), `apply_slot_verdict` in `world.rs` (a test probe), and
+  `cloudkitty-rl/src/mask.rs`. The gates themselves are shared
+  functions; the duplication is the ordering. The mask path omits
+  consent and needy on purpose: the consent divergence is ruled
+  ("accepted and declared", eb9e860b), and the needy verdict was built
+  to diverge the same way (spec 049 R2, spec 067 FR-014). The needy
+  outcome is the mask blindness recorded in `BACKLOG.md` P1, where the
+  owner called it "more of a bug".
 - Refusal reasons are derived after the fact: `refusal_reason` re-runs
   validation instead of the gates returning a reason.
 - `expand.rs` (960 lines, plus its bin and `tests/expansion.rs`, 1,268
@@ -61,16 +69,16 @@ is one-way and silent: older dated directories act as live libraries
 for newer ones, reached by `sys.path` edits (309 tracked Python files
 carry one).
 
-- `attn-oracle-2026-08-15` is the policy library for 15+ later
+- `attn-oracle-2026-08-15` is the policy library for 15 later
   directories. There is one policy lineage (model v4 → v5 → v6);
   Gen 2's "new model" files are a critic only, and the Gen 2 and
   minifriend trainers import `EntityPolicyV6` from attn-oracle by path.
-- `fog-gen1-cert/cert_harness_fog.py` (899 lines) is imported by 18
-  directories, gen 1.5 screens and Gen 2 arcs alike.
+- `fog-gen1-cert/cert_harness_fog.py` (899 lines) is imported by 17
+  other directories, gen 1.5 screens and Gen 2 arcs alike.
 - The PPO trainer chain is copy-and-edit across 13 `trainer/` dirs
   (the exp-001 → gen2 pair shares about 70% of its lines); core
   helpers (`gae`, `masked_dist`, `collect_fragment`) are redefined in
-  six to nine directories.
+  eight to ten directories.
 - `minifriend-phase2-2026-11-06/p2_common.py` acts as a project-wide
   registry of artifact paths and SHA pins, imported by six directories.
 - Three gitignored virtualenvs are shared across arcs
@@ -80,9 +88,12 @@ carry one).
 An edit to any of these load-bearing directories can silently change a
 later arc's results. That is the defect a library layer removes.
 
-**The evidence base prices any dynamics change high.** Doctrine rule 9
-means a dynamics-moving rewrite invalidates the 13 certified policies
-in `policies/registry.toml`, the findings register, and the frozen
+**The evidence base prices any dynamics change high.**
+`experiments/DESIGN-DOCTRINE.md` rule 9 means a dynamics-moving
+rewrite invalidates the certified policies in `policies/registry.toml`
+(13 rows; the five Fog Gen 1 seats are the live ones — the older
+schema-4 rows are already refused at load), the findings register, and
+the frozen
 eval suites (whose configs are sha-pinned; the manifest says evolution
 means a new `evals/v4/`). The registry identifies a policy by artifact
 sha alone, with no engine commit, so invalidation would be silent. And
@@ -92,23 +103,29 @@ machine. Replay parity is provable today, but only here.
 
 ## The ruling
 
-Owner, 2026-12-26: Product owns the engine refactor; Experiments owns
-the experiments-side improvements, working with Product. No rewrite
-beside the old code, no reimplementation in place beyond the items
-below.
+Owner, 2026-12-26, in the Product thread: "You'll be responsible for
+the engine refactor, and will work with Experiments on the
+improvements to that side of things." The scope is this review's
+recommendation, which she adopted in the same exchange as "the
+recommended light refactor of the engine": no rewrite beside the old
+code, no reimplementation in place beyond the items below. The three
+engine items are the review's list under that adoption; each still
+passes through its own design step, where its shape is decided.
 
-**Engine refactor (Product), each its own spec per the spec-first
-rule, equivalence standard: replay parity.** The acceptance suites
-exist: `joint_action_parity.rs` (byte-for-byte over 5,000+ ticks, RNG
-included), `determinism.rs`, the fog-continuity digests, the goldens,
+**Engine refactor (Product), items 1 and 2 each their own spec per
+the spec-first rule, equivalence standard: replay parity.** The
+acceptance suites exist: `joint_action_parity.rs` (byte-for-byte over
+5,000 ticks, RNG included), `determinism.rs`, the fog-continuity digests, the goldens,
 and `binding_continuity.py` at any binding rebuild.
 
 1. Unify the verdict pipeline: one ordered path returning a verdict
-   with its reason, with a declared public-only mode for the mask. The
-   mask's consent- and needy-blindness is a ruled contract (spec 049
-   R2, ruling eb9e860b), not a bug to fix in passing; the BACKLOG P1
-   mask-blindness entry is the place where changing it would be
-   weighed.
+   with its reason, preserving the mask's current public-only
+   contract. The mask's consent-blindness is ruled (eb9e860b,
+   divergence "accepted and declared"); its needy-blindness follows by
+   design (spec 049 R2, spec 067 FR-014) and the owner has called its
+   observed outcome "more of a bug". Whether to change either is
+   weighed at the BACKLOG P1 mask-blindness entry, never in passing
+   here.
 2. Refusal reasons returned by the gates rather than re-derived by
    `refusal_reason`.
 3. Confirm `expand.rs` dead, then delete it with its bin and tests
@@ -120,8 +137,10 @@ place; dated directories keep their role as historical record and new
 arcs import the library. Extraction candidates, ranked by duplication:
 the PPO core, the v6 model/tokenizer stack, the cert harness, the leg
 runner, and the provenance/SHA-pin helpers. The acceptance test per
-extraction is the one `BINDING.md` already uses: the arc's committed
-reads reproduce bit-identically through the new import path. Scope and
+extraction follows the `BINDING.md` pattern: the arc's committed reads
+reproduce through the new import path — bit-identical where the
+recorded check is bit-level (the minifriend phase-2 g0 replay), to the
+declared tolerance elsewhere. Scope and
 sequencing against the open Gen 2 queue are Experiments' to propose on
 the owner's word.
 

@@ -94,19 +94,21 @@ existing `pursuit` field first).
 
 ### Engine refactor set from the reimplementation review (added 2026-12-26; owner's ruling in the Product thread; record: `docs/reimplementation-review-2026-12-26.md`)
 
-The 2026-12-26 reimplementation review ruled out a rewrite and ruled in
-three surgical refactors, each under replay parity (the acceptance
-suites exist: `joint_action_parity.rs`, `determinism.rs`, the
-fog-continuity digests, the goldens, `binding_continuity.py`), each its
-own spec when picked up:
+The 2026-12-26 reimplementation review closed with no rewrite (owner's
+ruling, Product thread) and adopted three surgical refactors, each
+under replay parity (the acceptance suites exist:
+`joint_action_parity.rs`, `determinism.rs`, the fog-continuity
+digests, the goldens, `binding_continuity.py`); items 1 and 2 each
+their own spec when picked up:
 
 1. Unify the apply-slot verdict pipeline, today written three times
    (`world.rs` served path, `apply_slot_verdict` test probe,
    `cloudkitty-rl/src/mask.rs`), into one ordered path returning a
-   verdict with its reason, with a declared public-only mode for the
-   mask. The mask's consent- and needy-blindness is a ruled contract
-   (spec 049 R2, ruling eb9e860b); the P1 mask-blindness entry above
-   is where changing it would be weighed, not here.
+   verdict with its reason, preserving the mask's current public-only
+   contract. The mask's consent-blindness is ruled (eb9e860b,
+   divergence accepted and declared); its needy-blindness follows by
+   design (spec 049 R2, spec 067 FR-014); the P1 mask-blindness entry
+   above is where changing either would be weighed, not here.
 2. Refusal reasons returned by the gates rather than re-derived by
    `action.rs::refusal_reason`.
 3. Confirm `expand.rs` dead (spec 035 tooling targeting the schema-4
