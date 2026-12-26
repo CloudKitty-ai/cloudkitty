@@ -92,6 +92,35 @@ existing `pursuit` field first).
 
 ## P2 — the bigger pieces, for a proper sitting
 
+### Engine refactor set from the reimplementation review (added 2026-12-26; owner's ruling in the Product thread; record: `docs/reimplementation-review-2026-12-26.md`)
+
+The 2026-12-26 reimplementation review closed with no rewrite (owner's
+ruling, Product thread) and adopted three surgical refactors, each
+under replay parity (the acceptance suites exist:
+`joint_action_parity.rs`, `determinism.rs`, the fog-continuity
+digests, the goldens, `binding_continuity.py`); items 1 and 2 each
+their own spec when picked up:
+
+1. Unify the apply-slot verdict pipeline, today written three times
+   (`world.rs` served path, `apply_slot_verdict` test probe,
+   `cloudkitty-rl/src/mask.rs`), into one ordered path returning a
+   verdict with its reason, preserving the mask's current public-only
+   contract. The mask's consent-blindness is ruled (eb9e860b,
+   divergence accepted and declared); its needy-blindness follows by
+   design (spec 049 R2, spec 067 FR-014); the P1 mask-blindness entry
+   above is where changing either would be weighed, not here.
+2. Refusal reasons returned by the gates rather than re-derived by
+   `action.rs::refusal_reason`.
+3. Confirm `expand.rs` dead (spec 035 tooling targeting the schema-4
+   surface, 1,268 lines with its bin and tests), then delete it —
+   likely a housekeeping PR, not a spec.
+
+The review's other arms live elsewhere: the experiments shared-library
+extraction is Experiments' lane, and the Gen 3-wall seams (versioned
+schema module, per-cat welfare decomposition, goal/option layer,
+recorded-acts answer for external minds) belong in Gen 3 planning. The
+decision record carries the findings and the open owner calls.
+
 ### The want law compares needs in the observation's encoded space (added 2026-09-14; owner: "backlog the engine fix"; Product thread; next corpus)
 The top-need clause of the want law (`meow.rs` `message_legal`,
 `needs.rs` `highest_pressure`) orders raw f32 needs; the observation
